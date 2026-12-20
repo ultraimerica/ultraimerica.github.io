@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X AI-Reply Blocklist Checker | @UltrAimerica</title>
+<meta name="description" content="Free checker by Russell A Kaplan Jr (@UltrAimerica). See if an X handle or account ID is on the fan-made AI-reply lists Blocked for AI Reply, Clankwall and KillSlop, with appeal steps and copyable drafts.">
+<meta property="og:title" content="X AI-Reply Blocklist Checker | @UltrAimerica">
+<meta property="og:description" content="Check an X handle or account ID against the fan-made AI-reply block lists, free, no sign-in.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0B1F3A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B1F3A'/%3E%3Crect x='7' y='19' width='5' height='7' fill='%23F7F5F0'/%3E%3Crect x='14' y='13' width='5' height='13' fill='%23F7F5F0'/%3E%3Crect x='21' y='6' width='5' height='20' fill='%23D7263D'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#F7F5F0; --paper:#FFFFFF; --navy:#0B1F3A; --navy2:#16345C;
+    --ink:#14213A; --muted:#55617A; --line:#E3DFD6; --red:#C8102E; --red-ink:#A50D26;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:16px;line-height:1.55;overflow-wrap:break-word}
+  a{color:var(--navy2);text-decoration:underline}
+  .wrap{max-width:760px;margin:0 auto;padding:0 18px}
+  .topbar{background:var(--navy);padding:12px 0 0}
+  .back{display:inline-flex;align-items:center;min-height:40px;color:#fff;text-decoration:none;font-weight:700;font-size:15px}
+  .back:hover{text-decoration:underline}
+  header.hero{background:var(--navy);color:#fff;padding:14px 0 32px;border-bottom:4px solid var(--red)}
+  .eyebrow{display:inline-block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#F3B9C2;font-weight:600;margin:0 0 10px}
+  h1{font-size:28px;line-height:1.18;margin:0 0 10px;font-weight:800;letter-spacing:-.01em}
+  .byline{margin:0 0 14px;color:#E4E8EF;font-size:15px}
+  .byline a{color:#fff}
+  .sub{margin:0;font-size:17px;color:#E4E8EF}
+  main{padding:24px 0 40px}
+  h2{font-size:21px;margin:36px 0 10px;color:var(--navy);font-weight:800}
+  h3{font-size:17px;margin:18px 0 6px;color:var(--navy);font-weight:700}
+  p{margin:0 0 10px}
+  .muted{color:var(--muted)}
+  label{display:block;font-size:14px;font-weight:600;color:var(--navy);margin:0 0 6px}
+  input[type=text],input[type=search]{width:100%;min-width:0;min-height:46px;padding:10px 12px;border-radius:12px;border:1px solid #CFC9BC;background:var(--paper);font-size:16px;color:var(--ink);font-family:inherit}
+  input:focus{outline:3px solid rgba(200,16,46,.25);border-color:var(--red)}
+  .row-in{display:flex;flex-wrap:wrap;gap:10px}
+  .row-in input{flex:1 1 220px;width:auto}
+  button{font-family:inherit;cursor:pointer}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 22px;border-radius:999px;font-weight:700;font-size:16px;border:2px solid var(--navy);background:var(--navy);color:#fff}
+  .btn:hover{background:var(--navy2)}
+  .btn:disabled{opacity:.55;cursor:default}
+  .btn-sm{min-height:38px;padding:6px 14px;border-radius:999px;font-weight:600;font-size:14px;border:1px solid var(--navy);background:var(--paper);color:var(--navy)}
+  .chip{min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid #CFC9BC;background:var(--paper);color:var(--navy);font-weight:600;font-size:14px}
+  .chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+  .panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .card{background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--navy2);border-radius:var(--radius);padding:16px 18px;margin:0 0 12px}
+  .card.hit{border-left-color:var(--red)}
+  .card .lname{font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin:0 0 2px}
+  .card .lname a{color:var(--muted)}
+  .card .status{font-size:20px;font-weight:800;margin:0 0 6px;color:var(--navy)}
+  .card.hit .status{color:var(--red-ink)}
+  .kv{display:flex;flex-wrap:wrap;gap:2px 12px;padding:3px 0}
+  .kv .k{color:var(--muted);font-size:14px;flex:0 0 140px}
+  .kv .v{color:var(--ink);font-size:15px;font-weight:600;min-width:0}
+  .note{font-size:14px;color:var(--muted);margin:6px 0 0}
+  .summary{background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--navy);border-radius:var(--radius);padding:14px 18px;margin:0 0 14px}
+  .summary.alert{border:2px solid var(--red)}
+  .summary.alert .big{color:var(--red-ink);font-size:21px;font-weight:800;margin:0 0 6px}
+  .watch-item{border-left:4px solid var(--navy2);padding:2px 0 2px 14px;margin:12px 0}
+  .watch-item.changed{border-left-color:var(--red)}
+  .wlabel{font-weight:700;color:var(--navy);margin:0 0 2px}
+  .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .ok{border-left:4px solid var(--navy2);padding:4px 0 4px 14px;margin:6px 0 12px;font-weight:700;color:var(--navy)}
+  .err{color:var(--red-ink);font-size:14px;margin:4px 0 8px}
+  .ev{display:flex;flex-wrap:wrap;gap:2px 14px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .ev .d{color:var(--muted);font-size:14px;flex:0 0 100px}
+  .ev .t{font-weight:700;flex:0 0 76px;color:var(--navy)}
+  .ev .t.add{color:var(--red-ink)}
+  .ev .who{flex:1 1 160px;min-width:0}
+  .ev .who span{color:var(--muted);font-size:13px}
+  .ev .l{color:var(--muted);font-size:14px}
+  .field{margin:0 0 12px}
+  textarea{width:100%;font-size:15px;line-height:1.5;padding:10px 12px;color:var(--ink);background:var(--bg);border:1px solid #CFC9BC;border-radius:12px;resize:vertical;font-family:inherit}
+  .copy{margin:14px 0 6px}
+  .copy .cl{font-size:14px;font-weight:600;color:var(--navy);margin:0 0 4px}
+  .quote{border-left:3px solid var(--navy2);padding:2px 0 2px 12px;margin:0 0 10px;color:var(--muted)}
+  ol{padding-left:22px;margin:0 0 10px}
+  li{margin:0 0 6px}
+  footer{border-top:1px solid var(--line);padding:22px 0 32px;color:var(--muted);font-size:14px}
+  footer a{color:var(--navy);font-weight:600}
+  :focus-visible{outline:3px solid rgba(200,16,46,.45);outline-offset:2px}
+  [hidden]{display:none!important}
+  @media (min-width:640px){ h1{font-size:36px} }
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><a class="back" href="../">&larr; All Free Tools</a></div></div>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Free tool</p>
+    <h1>Have you been wrongfully hit by these fan-made block lists?</h1>
+    <p class="byline">by <a href="https://x.com/UltrAimerica" rel="noopener">@UltrAimerica</a></p>
+    <p class="sub">Enter an X handle or a numeric account ID to see whether it appears on the public AI-reply lists this page includes, then get help appealing each one. Free, and no sign-in needed.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="watchBanner" class="summary alert" hidden></div>
+
+  <div class="panel">
+    <label for="acct">X handle or numeric account ID</label>
+    <form id="checkForm" class="row-in" novalidate>
+      <input id="acct" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="@handle, profile link or ID">
+      <button class="btn" type="submit" id="checkBtn" disabled>Check</button>
+    </form>
+    <p id="dataStatus" class="note">Loading the list data&hellip;</p>
+    <noscript><p class="note">This checker needs JavaScript turned on in your browser.</p></noscript>
+  </div>
+
+  <div id="results" aria-live="polite"></div>
+
+  <h2>Watch for changes</h2>
+  <p class="muted">Save handles or account IDs. Each time you open this page, they are checked first, and anything that changed since you last looked is highlighted at the top. That covers newly added, removed, or new Clankwall flags.</p>
+  <p class="muted" id="storageNote">Your watched accounts are saved in this browser only. Nothing is sent anywhere, and no account is needed.</p>
+  <form id="watchForm" class="row-in" novalidate>
+    <input id="watchAdd" type="text" placeholder="@handle or numeric ID" aria-label="Handle or ID to watch" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <button class="btn" type="submit">Watch</button>
+  </form>
+  <p id="watchMsg" class="err" hidden></p>
+  <div id="watchOk" class="ok" tabindex="-1" role="status" aria-live="polite" hidden></div>
+  <div id="watchList"></div>
+  <div id="watchLink"></div>
+
+  <h2>Recent changes</h2>
+  <div id="changes"><p class="muted">Loading&hellip;</p></div>
+
+  <h2>Check by ID when you can</h2>
+  <p class="muted">A numeric ID stays the same when an account changes its handle, so an ID match is the reliable one. A handle match can be out of date, and a handle that is not found does not rule out an older handle that a list still holds.</p>
+  <p class="muted">To find your ID, X does not show it on your profile. Request your data archive in Settings, under Your account, then Download an archive of your data, and open the file data/account.js, where it appears as accountId. Any X user-ID lookup tool that takes a handle will also show it.</p>
+
+  <h2>Appeal help for each list</h2>
+  <p class="muted">This page can't remove anyone. Only each list's owners can, through their own route. Pick a list for its official steps and a draft you can copy and send yourself. Nothing is sent from this page.</p>
+  <div class="field"><label for="apHandle">Your X handle</label><input id="apHandle" type="text" placeholder="yourhandle" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+  <div class="field"><label for="apReal">That you're a real person (optional)</label><input id="apReal" type="text" placeholder="I'm a real person and I write my own replies." autocomplete="off"></div>
+  <div class="field"><label for="apHappened">What happened (optional)</label><input id="apHappened" type="text" placeholder="For example, I was tagged in a post by mistake." autocomplete="off"></div>
+  <div class="field"><label for="apChanged">What you've changed (optional)</label><input id="apChanged" type="text" placeholder="For example, I now write every reply by hand." autocomplete="off"></div>
+  <div class="chips" id="tabs" role="group" aria-label="Pick a list"></div>
+  <div id="appeal" class="panel"></div>
+
+  <h2>About the data</h2>
+  <div id="about"><p class="muted">Loading&hellip;</p></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Unofficial checker that uses the public data of <a href="https://blockedforaireply.com" rel="noopener">blockedforaireply.com</a>, <a href="https://clankwall.vogel.dev/" rel="noopener">clankwall.vogel.dev</a> and <a href="https://killslop.app" rel="noopener">killslop.app</a>, with a link to <a href="https://aireplycheck.com" rel="noopener">aireplycheck.com</a>. It is not the official site of any list. What you type stays in your browser.</p>
+    <p>Made by Russell A Kaplan Jr. <a href="../">&larr; All Free Tools</a> &middot; <a href="https://x.com/UltrAimerica" rel="noopener">X @UltrAimerica</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+// ---- Logic ported unchanged from the Grok Bot Page checker ----
+var DIGITS = "0123456789abcdefghijklmnopqrstuvwxyz";
+function b36ToDecimal(s){
+  var d=[0];
+  for(var i=0;i<s.length;i++){
+    var carry=DIGITS.indexOf(s.charAt(i).toLowerCase());
+    for(var j=0;j<d.length;j++){ var v=d[j]*36+carry; d[j]=v%10; carry=Math.floor(v/10); }
+    while(carry>0){ d.push(carry%10); carry=Math.floor(carry/10); }
+  }
+  return d.slice().reverse().join("");
+}
+function parseList(parts){
+  var asOf="",count=0,byId=new Map(),byUser=new Map();
+  parts.forEach(function(part){
+    part.split("\n").forEach(function(line){
+      if(!line) return;
+      if(line.indexOf("v1 ")===0){ var t=line.slice(3).trim(); if(!asOf||t>asOf) asOf=t; return; }
+      var f=line.split("|"); if(f.length<2) return;
+      var rec={id:f[0]?b36ToDecimal(f[0]):"",user:f[1]||"",f:f.slice(2)};
+      if(!rec.id&&!rec.user) return;
+      count++;
+      if(rec.id) byId.set(rec.id,rec);
+      if(rec.user) byUser.set(rec.user.toLowerCase(),rec);
+    });
+  });
+  return {asOf:asOf,count:count,byId:byId,byUser:byUser};
+}
+function normalize(raw){
+  var trimmed=raw.trim();
+  var s=trimmed.replace(/^(?:https?:\/\/)?(?:www\.|mobile\.)?(?:x|twitter)\.com\//i,"");
+  if(s!==trimmed){ var m=s.match(/^i\/user\/(\d+)/i); if(m) s=m[1]; else s=s.split(/[\/?#]/)[0]; }
+  s=s.replace(/^@+/,"").trim();
+  if(/^\d+$/.test(s)){ var v=s.replace(/^0+/,""); return v?{mode:"id",value:v}:{mode:"bad",value:raw}; }
+  if(/^[A-Za-z0-9_]{1,20}$/.test(s)) return {mode:"handle",value:s};
+  return {mode:"bad",value:raw};
+}
+function direct(ix,q){
+  if(q.mode==="id"){ var r=ix.byId.get(q.value); if(r) return {rec:r,via:"id"}; }
+  var h=ix.byUser.get(q.value.toLowerCase());
+  if(h) return {rec:h,via:"handle"};
+  return null;
+}
+function lookup(bl,br,ck,ks,q){
+  if(q.mode==="bad") return {mode:"bad",query:q.value,bfarListed:null,bfarRemoved:null,clank:null,ks:null};
+  var a=direct(bl,q),b=direct(br,q),c=direct(ck,q),k=direct(ks,q);
+  if(q.mode==="handle"){
+    var ids=[];
+    [a,b,c,k].forEach(function(m){ if(m&&m.rec.id&&ids.indexOf(m.rec.id)<0) ids.push(m.rec.id); });
+    var viaId=function(ix){ for(var i=0;i<ids.length;i++){ var r=ix.byId.get(ids[i]); if(r) return {rec:r,via:"id"}; } return null; };
+    if(!a) a=viaId(bl); if(!b) b=viaId(br); if(!c) c=viaId(ck); if(!k) k=viaId(ks);
+  }
+  return {mode:q.mode,query:q.value,bfarListed:a,bfarRemoved:b,clank:c,ks:k};
+}
+var MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function dayLabel(d36){ if(!d36) return "Not recorded"; var dt=new Date(Date.UTC(2020,0,1+parseInt(d36,36))); return MONTHS[dt.getUTCMonth()]+" "+dt.getUTCDate()+", "+dt.getUTCFullYear(); }
+function dayNumLabel(days){ var dt=new Date(Date.UTC(2020,0,1+days)); return MONTHS[dt.getUTCMonth()]+" "+dt.getUTCDate()+", "+dt.getUTCFullYear(); }
+// Times shown without a colon, e.g. "Dec 19, 2026, 8.12 AM CT".
+function asOfLabel(iso){
+  if(!iso) return "";
+  try{
+    var dt=new Date(iso);
+    var p={};
+    new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit",hour12:true}).formatToParts(dt).forEach(function(x){p[x.type]=x.value;});
+    return p.month+" "+p.day+", "+p.year+", "+p.hour+"."+p.minute+" "+(p.dayPeriod||"").toUpperCase()+" CT";
+  }catch(e){ return iso.replace(/:/g,".")+" (UTC)"; }
+}
+function formatCount(n){ return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,","); }
+function sentence(s){ var t=s.trim(); if(!t) return ""; return /[.!?]$/.test(t)?t:t+"."; }
+function cleanHandle(h){ return h.trim().replace(/^@+/,""); }
+function pieces(real,happened,changed){ var out=[]; out.push(sentence(real)||"I'm a real person and I write my own replies."); var p=sentence(happened); if(p) out.push(p); var c=sentence(changed); if(c) out.push(c); return out.join(" "); }
+function draftBfar(h0,real,happened,changed){ var h=cleanHandle(h0); return "@blocked4aireply I'd like to appeal my listing on blockedforaireply.com"+(h?" for @"+h:"")+". "+pieces(real,happened,changed); }
+function draftClank(h0,real,happened,changed){ var h=cleanHandle(h0); var who=h?"@"+h:"my account"; return "Subject line for the email, Removal request for "+who+"\n\nHello,\n\nI'm the person behind "+who+", which appears on Clankwall. "+pieces(real,happened,changed)+"\n\nCould you please review the listing? Thank you for your time."; }
+function draftKs(h0,real,happened,changed){ var h=cleanHandle(h0); return (h?"@"+h:"My account")+" was listed in error. "+pieces(real,happened,changed)+" Thank you for taking a look."; }
+function draftArcPost(h0){ var h=cleanHandle(h0)||"yourhandle"; return "I'm human and I write my own replies. Appeal for @"+h+" at AI Reply Check."; }
+function draftArcNote(real,happened,changed){ return pieces(real,happened,changed); }
+function parseChanges(parts){
+  var asOf="",since={},events=[];
+  parts.forEach(function(part){
+    part.split("\n").forEach(function(line){
+      if(!line) return;
+      if(line.indexOf("v1 ")===0){ var t=line.slice(3).trim(); if(!asOf||t>asOf) asOf=t; return; }
+      if(line.indexOf("since ")===0){ line.slice(6).split(" ").forEach(function(tok){ var kv=tok.split("="); if(kv.length===2) since[kv[0]]=parseInt(kv[1],36); }); return; }
+      var f=line.split("|"); if(f.length<4) return;
+      if(["b","c","k"].indexOf(f[0])<0||["A","R","F"].indexOf(f[1])<0) return;
+      events.push({list:f[0],type:f[1],id:f[2]?b36ToDecimal(f[2]):"",day:parseInt(f[3],36),user:f[4]||"",extra:f[5]||""});
+    });
+  });
+  return {asOf:asOf,since:since,events:events};
+}
+function parseSections(slots){
+  var heads={},recs={};
+  slots.forEach(function(slot){
+    var cur="";
+    slot.split("\n").forEach(function(line){
+      if(!line) return;
+      if(line.charAt(0)==="#"){
+        var sp=line.indexOf(" ");
+        cur=sp<0?line.slice(1):line.slice(1,sp);
+        var t=sp<0?"":line.slice(sp+1).trim();
+        if(!recs[cur]) recs[cur]=[];
+        if(t&&(!heads[cur]||t>heads[cur])) heads[cur]=t;
+        return;
+      }
+      if(cur) recs[cur].push(line);
+    });
+  });
+  var out={};
+  Object.keys(recs).forEach(function(k){ out[k]="v1 "+(heads[k]||"")+"\n"+recs[k].join("\n"); });
+  return out;
+}
+function sameWatch(a,b){ if(a.id||b.id) return a.id===b.id; return a.handle.toLowerCase()===b.handle.toLowerCase(); }
+function watchLabel(w){ return (w.handle?"@"+w.handle:"")+(w.handle&&w.id?" · ":"")+(w.id?"ID "+w.id:""); }
+function flagText(s){ var p=s.split("."); return (p[0]||"0")+" spam · "+(p[1]||"0")+" AI"; }
+function describeSig(sig){
+  var p=sig.split(","); if(p.length!==3) return "";
+  var b=p[0]==="L"?"on the list":p[0]==="R"?"removed":p[0]==="?"?"data not loaded":"not on it";
+  var c=p[1]==="?"?"data not loaded":p[1]==="-"?"not on it":"on the list ("+flagText(p[1])+")";
+  var k=p[2]==="?"?"data not loaded":p[2]==="K"?"on its list":"not on it";
+  return "Blocked for AI Reply, "+b+" · Clankwall, "+c+" · KillSlop, "+k;
+}
+function sigOf(r,bl,br,ck,ks){
+  var b=bl.count===0?"?":r.bfarListed?"L":r.bfarRemoved&&br.count>0?"R":"-";
+  var c=ck.count===0?"?":r.clank?(r.clank.rec.f[0]||"0")+"."+(r.clank.rec.f[1]||"0"):"-";
+  var k=ks.count===0?"?":r.ks?"K":"-";
+  return b+","+c+","+k;
+}
+function diffSig(oldSig,newSig){
+  var o=oldSig.split(","),n=newSig.split(","),out=[];
+  if(o.length!==3||n.length!==3) return out;
+  if(o[0]!==n[0]&&o[0]!=="?"&&n[0]!=="?"){
+    if(n[0]==="L") out.push(o[0]==="R"?"Added again to Blocked for AI Reply":"Newly added to Blocked for AI Reply");
+    else if(n[0]==="R") out.push("Removed from Blocked for AI Reply");
+    else out.push("No longer in the Blocked for AI Reply data");
+  }
+  if(o[1]!==n[1]&&o[1]!=="?"&&n[1]!=="?"){
+    if(o[1]==="-") out.push("Newly added to Clankwall ("+flagText(n[1])+")");
+    else if(n[1]==="-") out.push("Removed from Clankwall");
+    else{
+      var a=o[1].split(".").map(function(x){return parseInt(x,10)||0;});
+      var b=n[1].split(".").map(function(x){return parseInt(x,10)||0;});
+      out.push((b[0]>a[0]||b[1]>a[1]?"New Clankwall flags, now ":"Clankwall flag counts changed, now ")+flagText(n[1])+" (was "+flagText(o[1])+")");
+    }
+  }
+  if(o[2]!==n[2]&&o[2]!=="?"&&n[2]!=="?") out.push(n[2]==="K"?"Newly added to KillSlop's reviewed list":"Removed from KillSlop's reviewed list");
+  return out;
+}
+function encodeWatch(items){ return items.map(function(w){ return [w.id,w.handle,w.base,w.at].join("~"); }).join(";"); }
+function decodeWatch(s){
+  var out=[];
+  s.split(";").forEach(function(part){
+    var f=part.split("~"); if(f.length!==4) return;
+    if(!/^\d*$/.test(f[0])||!/^[A-Za-z0-9_]{0,20}$/.test(f[1])||(!f[0]&&!f[1])) return;
+    if(!/^[?LR-],(?:\?|-|\d+\.\d+),[?K-]$/.test(f[2])) return;
+    out.push({id:f[0],handle:f[1],base:f[2],at:f[3].slice(0,30)});
+  });
+  return out;
+}
+function validWatch(v){ return v&&typeof v==="object"&&typeof v.id==="string"&&typeof v.handle==="string"&&typeof v.base==="string"&&typeof v.at==="string"&&(v.id!==""||v.handle!==""); }
+
+// ---- Page state ----
+var STORE_KEY="blocklist-watch-v1";
+function pageUrl(){ return location.origin+location.pathname; }
+function readStore(){
+  try{ var ls=window.localStorage; ls.setItem(STORE_KEY+"-probe","1"); ls.removeItem(STORE_KEY+"-probe"); var raw=ls.getItem(STORE_KEY); if(!raw) return []; var v=JSON.parse(raw); return Array.isArray(v)?v.filter(validWatch):[]; }catch(e){ return null; }
+}
+function writeStore(items){ try{ window.localStorage.setItem(STORE_KEY,JSON.stringify(items)); return true; }catch(e){ return false; } }
+
+var $=function(id){ return document.getElementById(id); };
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+function ext(href,label){ return '<a href="'+esc(href)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>'; }
+
+var bl,br,ck,ks,chg, ready=false, loadFailed=false;
+var submitted="", tabPick="";
+var appealTouched=false;
+var watch=[], storage="pending";
+var cList="all", cType="all", cShow=25;
+
+function copyBox(label,text){
+  var lines=text.split("\n").length, rows=Math.max(3,Math.min(14,Math.ceil(text.length/48)+lines-1));
+  return '<div class="copy"><p class="cl">'+esc(label)+'</p><textarea readonly rows="'+rows+'" aria-label="'+esc(label)+'">'+esc(text)+'</textarea>'+
+    '<div class="btns"><button type="button" class="btn-sm copybtn">Copy</button><span class="note copynote" style="margin:8px 0 0">'+text.length+' characters</span></div></div>';
+}
+document.addEventListener("click",function(e){
+  var t=e.target;
+  if(t&&t.classList&&t.classList.contains("copybtn")){
+    var box=t.closest(".copy"), ta=box.querySelector("textarea"), note=box.querySelector(".copynote");
+    var manual=function(){ ta.focus(); ta.select(); try{ note.textContent=document.execCommand("copy")?"Copied":"Selected. Press and hold, then Copy."; }catch(x){ note.textContent="Selected. Press and hold, then Copy."; } };
+    try{ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(ta.value).then(function(){ note.textContent="Copied"; },manual); } else manual(); }catch(x){ manual(); }
+  }
+  if(t&&t.tagName==="TEXTAREA"&&t.readOnly){ t.select(); }
+});
+
+function kv(k,v){ return '<div class="kv"><div class="k">'+esc(k)+'</div><div class="v">'+esc(v)+'</div></div>'; }
+function card(name,href,status,hit,body){ return '<div class="card'+(hit?" hit":"")+'"><p class="lname">'+ext(href,name)+'</p><p class="status">'+esc(status)+'</p>'+body+'</div>'; }
+function viaNote(m,res){
+  if(m.via==="id"&&res.mode==="handle"&&m.rec.user&&m.rec.user.toLowerCase()!==res.query.toLowerCase()) return '<p class="note">Matched by account ID. The handle on this list is @'+esc(m.rec.user)+'.</p>';
+  if(m.via==="handle") return '<p class="note">Matched by handle. This can be out of date, so compare the account ID with yours.</p>';
+  return "";
+}
+
+function renderResults(){
+  var out=$("results");
+  if(!submitted){ out.innerHTML=""; return; }
+  if(!ready){ out.innerHTML='<p class="note">'+(loadFailed?"The list data could not be loaded, so no check was run. Reload the page to try again.":"The list data is still loading. Your check will run in a moment.")+'</p>'; return; }
+  var res=lookup(bl,br,ck,ks,normalize(submitted));
+  if(res.mode==="bad"){
+    out.innerHTML='<div class="summary" style="margin-top:18px"><p class="wlabel" style="font-size:18px">Could not read that entry</p><p class="muted" style="margin:0">Enter an X handle such as @name, or a numeric account ID such as 12345678.</p></div>';
+    return;
+  }
+  var cards=[];
+  var nomatch=res.mode==="handle"?"No match for this handle":"Not on the list";
+  // Blocked for AI Reply
+  if(bl.count===0) cards.push(card("Blocked for AI Reply","https://blockedforaireply.com","Check on their site",false,'<p class="note">The list data is not loaded here.</p>'));
+  else if(res.bfarListed){
+    var m=res.bfarListed, code=m.rec.f[0]||"U";
+    var st={C:"Confirmed, AI-style replies",S:"Confirmed, spam replies",L:"Likely, new account blocked without any interaction",U:"Unreviewed, older block, not reviewed",F:"Flagged, AI-style writing found by an outside check"};
+    cards.push(card("Blocked for AI Reply","https://blockedforaireply.com","On the list",true,'<div>'+kv("Handle on the list","@"+m.rec.user)+kv("Account ID",m.rec.id)+kv("Date added",dayLabel(m.rec.f[1]||""))+kv("Listed as",st[code]||st.U)+'<p class="note">The list says its flags are judgment calls, not proof.</p>'+viaNote(m,res)+'</div>'));
+  } else if(res.bfarRemoved){
+    var r=res.bfarRemoved;
+    cards.push(card("Blocked for AI Reply","https://blockedforaireply.com","Removed from the list",false,'<div>'+kv("Handle on the list","@"+r.rec.user)+kv("Account ID",r.rec.id)+kv("Removed on",dayLabel(r.rec.f[1]||""))+kv("Reason recorded",r.rec.f[0]==="a"?"appeal":"request")+viaNote(r,res)+'</div>'));
+  } else cards.push(card("Blocked for AI Reply","https://blockedforaireply.com",nomatch,false,'<p class="note">No entry in this snapshot.</p>'));
+  // Clankwall
+  if(ck.count===0) cards.push(card("Clankwall","https://clankwall.vogel.dev/","Check on their site",false,'<p class="note">The list data is not loaded here.</p>'));
+  else if(res.clank){
+    var c=res.clank, spam=c.rec.f[0]||"0", ai=c.rec.f[1]||"0", sampled=c.rec.f[2]||"0";
+    var peak=Math.max(parseInt(c.rec.f[3]||"0",10)||0,parseInt(c.rec.f[4]||"0",10)||0);
+    cards.push(card("Clankwall","https://clankwall.vogel.dev/","On the list",true,'<div>'+kv("Handle on the list","@"+c.rec.user)+kv("Account ID",c.rec.id)+kv("Listed under",parseInt(ai,10)>0?"AI flags":"Spam flags only")+kv("Flagged replies",spam+" spam · "+ai+" AI · "+sampled+" sampled")+kv("Peak score",peak+"%")+
+      '<p class="note">Clankwall says flags are not proof of AI use.</p>'+viaNote(c,res)+'</div>'));
+  } else cards.push(card("Clankwall","https://clankwall.vogel.dev/",nomatch,false,'<p class="note">No entry in this snapshot.</p>'));
+  // KillSlop
+  if(ks.count===0) cards.push(card("KillSlop","https://killslop.app/appeal","Check on their site",false,'<p class="note">The list data is not loaded here.</p>'));
+  else if(res.ks){
+    var k=res.ks;
+    cards.push(card("KillSlop","https://killslop.app/appeal","On the list",true,'<div>'+(k.rec.user?kv("Handle on the list","@"+k.rec.user):"")+(k.rec.id?kv("Account ID",k.rec.id):"")+'<p class="note">This is KillSlop\'s own reviewed list. Its extension also uses other lists, which are checked above.</p>'+viaNote(k,res)+'</div>'));
+  } else cards.push(card("KillSlop","https://killslop.app/appeal",nomatch,false,'<p class="note">No entry on its own reviewed list in this snapshot. KillSlop stores some accounts by handle only, so an ID search can miss them. Search your handle too.</p>'));
+  // AI Reply Check
+  cards.push(card("AI Reply Check","https://aireplycheck.com/list","Check on their site",false,'<p class="note">This checker does not include its data. Look for your handle on '+ext("https://aireplycheck.com/list","its list page")+'.</p>'));
+
+  var hits=(res.bfarListed?1:0)+(res.clank?1:0)+(res.ks?1:0);
+  var noMatchHandle=hits===0&&!res.bfarRemoved&&res.mode==="handle";
+  var head;
+  if(noMatchHandle){
+    head='<div class="summary alert"><p class="big">No match for @'+esc(res.query)+'</p><p style="font-weight:600">Changed your handle? These lists save the handle you had when you were added. Search your old handle or your numeric account ID instead.</p><p class="note" style="margin:0">To find your numeric ID, it is in your X data archive, or you can paste your profile URL into a free "X ID lookup" site.</p></div>';
+  } else {
+    head='<div class="summary"><p style="margin:0">'+(hits===0?"On none of the three lists whose data is included here.":"On "+hits+" of the three lists whose data is included here.")+(res.mode==="handle"?" This was a handle search. A renamed account can sit under an older handle, so the account ID is the reliable check.":"")+'</p></div>';
+  }
+  out.innerHTML='<h2>Results for '+(res.mode==="handle"?"@":"ID ")+esc(res.query)+'</h2>'+head+cards.join("");
+
+  if(!appealTouched){
+    var first=res.bfarListed||res.clank||res.ks||res.bfarRemoved;
+    var guess=first&&first.rec.user?first.rec.user:(res.mode==="handle"?res.query:"");
+    $("apHandle").value=guess;
+    if(!tabPick) renderAppeal(res.bfarListed?"bfar":res.clank?"clank":res.ks?"ks":"bfar"); else renderAppeal();
+  }
+}
+
+// ---- Watch ----
+function watchView(){
+  return watch.map(function(w){
+    var q=w.id?{mode:"id",value:w.id}:{mode:"handle",value:w.handle};
+    var r=lookup(bl,br,ck,ks,q), sig=sigOf(r,bl,br,ck,ks);
+    return {w:w,sig:sig,changes:ready?diffSig(w.base,sig):[]};
+  });
+}
+function saveWatch(next){ watch=next; if(storage==="ok"&&!writeStore(next)) showWatchMsg("This browser did not save that change."); renderWatch(); }
+function showWatchMsg(s){ var el=$("watchMsg"); el.textContent=s||""; el.hidden=!s; }
+function renderWatch(){
+  var view=ready?watchView():watch.map(function(w){ return {w:w,sig:"",changes:[]}; });
+  var changed=view.filter(function(v){ return v.changes.length>0; });
+  var banner=$("watchBanner");
+  if(changed.length){
+    banner.innerHTML='<p class="big">'+(changed.length===1?"1 account you watch has changed":changed.length+" accounts you watch have changed")+'</p>'+changed.map(function(v){
+      return '<div style="margin-top:10px"><p class="wlabel">'+esc(watchLabel(v.w))+'</p>'+v.changes.map(function(c){ return '<p style="margin:0 0 2px">'+esc(c)+'</p>'; }).join("")+'<p class="note">Compared with '+esc(asOfLabel(v.w.at))+', when you last marked it as seen.</p><div class="btns"><button type="button" class="btn-sm" data-seen="'+watch.indexOf(v.w)+'">Mark as seen</button></div></div>';
+    }).join("");
+    banner.hidden=false;
+  } else banner.hidden=true;
+  var html="";
+  if(!watch.length) html='<p class="muted" style="margin-top:10px">No watched accounts yet.</p>';
+  else{
+    html='<h3>Your watched accounts</h3>'+view.map(function(v,i){
+      return '<div class="watch-item'+(v.changes.length?" changed":"")+'"><p class="wlabel">'+esc(watchLabel(v.w))+'</p>'+
+        (ready?'<p class="muted" style="margin:0 0 2px">'+esc(describeSig(v.sig))+'</p><p class="muted" style="margin:0 0 6px">'+(v.changes.length?"Changed since ":"No change since ")+esc(asOfLabel(v.w.at))+'.</p>':'<p class="muted">Waiting for the list data.</p>')+
+        '<div class="btns">'+(v.changes.length?'<button type="button" class="btn-sm" data-seen="'+i+'">Mark as seen</button>':'')+'<button type="button" class="btn-sm" data-unwatch="'+i+'">Stop watching</button></div></div>';
+    }).join("");
+  }
+  $("watchList").innerHTML=html;
+  var link="";
+  if(watch.length){
+    var url=pageUrl()+"?w="+encodeURIComponent(encodeWatch(view.map(function(v){ return {id:v.w.id,handle:v.w.handle,base:v.sig||v.w.base,at:v.w.at}; })));
+    link=copyBox(storage==="off"?"Bookmark link for your watched accounts":"Link to carry your watched accounts to another browser",url);
+  }
+  $("watchLink").innerHTML=link;
+}
+function markSeen(i){
+  var now=new Date().toISOString(), view=watchView();
+  saveWatch(view.map(function(v,j){ return (i===null||j===i)?{id:v.w.id,handle:v.w.handle,base:v.sig,at:now}:v.w; }));
+}
+document.addEventListener("click",function(e){
+  var t=e.target; if(!t||!t.getAttribute) return;
+  if(t.getAttribute("data-seen")!==null) markSeen(parseInt(t.getAttribute("data-seen"),10));
+  if(t.getAttribute("data-unwatch")!==null){ var i=parseInt(t.getAttribute("data-unwatch"),10); saveWatch(watch.filter(function(x,j){ return j!==i; })); }
+});
+function addWatch(){
+  var n=normalize($("watchAdd").value);
+  if(!$("watchAdd").value.trim()){ showWatchMsg("Enter an X handle such as @name, or a numeric account ID."); return; }
+  if(n.mode==="bad"){ showWatchMsg("Enter an X handle such as @name, or a numeric account ID."); return; }
+  if(!ready){ showWatchMsg(loadFailed?"The list data could not be loaded. Reload the page to try again.":"The list data is still loading. Try again in a moment."); return; }
+  var r=lookup(bl,br,ck,ks,n), hit=r.bfarListed||r.clank||r.ks||r.bfarRemoved;
+  var id=n.mode==="id"?n.value:(hit&&hit.rec.id?hit.rec.id:"");
+  var handle=n.mode==="handle"?n.value:(hit&&hit.rec.user?hit.rec.user:"");
+  var item={id:id,handle:handle,base:sigOf(r,bl,br,ck,ks),at:new Date().toISOString()};
+  if(watch.some(function(x){ return sameWatch(x,item); })){ showWatchMsg("That one is already in your watched accounts."); $("watchOk").hidden=true; return; }
+  watch=watch.concat([item]); if(storage==="ok"&&!writeStore(watch)) showWatchMsg("This browser did not save that change."); else showWatchMsg("");
+  $("watchAdd").value="";
+  var who=item.handle?"@"+item.handle+(item.id?" (ID "+item.id+")":""):"ID "+item.id;
+  var ok=$("watchOk"); ok.textContent="Now watching "+who+"."+(storage==="off"?" Copy the bookmark link below to keep this list.":""); ok.hidden=false;
+  renderWatch();
+  try{ ok.scrollIntoView({block:"center",behavior:"smooth"}); }catch(e){}
+}
+
+// ---- Recent changes ----
+var LIST_NAME={b:"Blocked for AI Reply",c:"Clankwall",k:"KillSlop"}, TYPE_NAME={A:"Added",R:"Removed",F:"New flags"};
+function evUser(e){
+  if(e.user) return e.user;
+  var r0=e.list==="b"?(bl.byId.get(e.id)||br.byId.get(e.id)):e.list==="c"?ck.byId.get(e.id):ks.byId.get(e.id);
+  return r0?r0.user:"";
+}
+function evCount(l,t){ return chg.events.filter(function(e){ return e.list===l&&e.type===t; }).length; }
+function chipBtn(label,active,attr){ return '<button type="button" class="chip" aria-pressed="'+(active?"true":"false")+'" '+attr+'>'+esc(label)+'</button>'; }
+function renderChangesShell(){
+  if(!chg.asOf){ $("changes").innerHTML='<p class="muted">The change log is not available in this snapshot.</p>'; return; }
+  $("changes").innerHTML='<p class="muted">Who was added to or removed from each list in about the last 30 days, newest first. Search by handle or numeric ID.</p>'+
+    kv("Blocked for AI Reply",evCount("b","A")+" added, "+evCount("b","R")+" removed. Dated by the list itself.")+
+    kv("Clankwall",evCount("c","A")+" added, "+evCount("c","R")+" removed, "+evCount("c","F")+" with new flags. Counted from daily snapshots since "+(chg.since.c!==undefined?dayNumLabel(chg.since.c):"the first snapshot")+", because the list shows no dates.")+
+    kv("KillSlop",evCount("k","A")+" added, "+evCount("k","R")+" removed. Counted from daily snapshots since "+(chg.since.k!==undefined?dayNumLabel(chg.since.k):"the first snapshot")+", because the list shows no dates.")+
+    '<div class="chips" id="cListChips" style="margin-top:14px"></div><div class="chips" id="cTypeChips"></div>'+
+    '<div class="field"><label for="chgQ">Filter by handle or numeric ID</label><input id="chgQ" type="search" placeholder="@handle or ID" autocomplete="off" autocapitalize="off" spellcheck="false"></div>'+
+    '<p class="muted" id="chgCount" style="margin:0 0 6px"></p><div id="chgList"></div><div id="chgMore"></div>';
+  $("chgQ").addEventListener("input",function(){ cShow=25; renderChangesList(); });
+  renderChangesList();
+}
+function renderChangesList(){
+  var lc=$("cListChips"); if(!lc) return;
+  lc.innerHTML=[["all","All lists"],["b","Blocked for AI Reply"],["c","Clankwall"],["k","KillSlop"]].map(function(x){ return chipBtn(x[1],cList===x[0],'data-clist="'+x[0]+'"'); }).join("");
+  $("cTypeChips").innerHTML=[["all","Added and removed"],["A","Added"],["R","Removed"],["F","New flags"]].map(function(x){ return chipBtn(x[1],cType===x[0],'data-ctype="'+x[0]+'"'); }).join("");
+  var qn=$("chgQ").value.trim().replace(/^@/,"").toLowerCase();
+  var shown=chg.events.filter(function(e){ return (cList==="all"||e.list===cList)&&(cType==="all"||e.type===cType)&&(!qn||evUser(e).toLowerCase().indexOf(qn)>=0||(e.id!==""&&e.id.indexOf(qn)>=0)); });
+  $("chgCount").textContent=shown.length===0?"No changes match.":"Showing "+Math.min(cShow,shown.length)+" of "+shown.length+" changes.";
+  $("chgList").innerHTML=shown.slice(0,cShow).map(function(e){
+    var u=evUser(e);
+    return '<div class="ev"><div class="d">'+esc(dayNumLabel(e.day))+'</div><div class="t'+(e.type==="A"?" add":"")+'">'+TYPE_NAME[e.type]+'</div><div class="who">'+(u?"@"+esc(u):"Handle not recorded")+'<span>'+(e.id?"  ID "+esc(e.id):"")+'</span></div><div class="l">'+esc(LIST_NAME[e.list]+(e.type==="F"&&e.extra?", now "+flagText(e.extra.replace(",",".")):""))+'</div></div>';
+  }).join("");
+  $("chgMore").innerHTML=shown.length>cShow?'<div class="btns" style="margin-top:12px"><button type="button" class="btn-sm" id="showMore">Show more</button></div>':"";
+}
+document.addEventListener("click",function(e){
+  var t=e.target; if(!t||!t.getAttribute) return;
+  if(t.getAttribute("data-clist")!==null){ cList=t.getAttribute("data-clist"); cShow=25; renderChangesList(); }
+  if(t.getAttribute("data-ctype")!==null){ cType=t.getAttribute("data-ctype"); cShow=25; renderChangesList(); }
+  if(t.id==="showMore"){ cShow+=50; renderChangesList(); }
+  if(t.getAttribute("data-tab")!==null){ tabPick=t.getAttribute("data-tab"); renderAppeal(); }
+});
+
+// ---- Appeal ----
+var TABS=[["bfar","Blocked for AI Reply"],["clank","Clankwall"],["ks","KillSlop"],["arc","AI Reply Check"]];
+function renderAppeal(force){
+  var tab=force||tabPick||"bfar"; if(force) tabPick=force;
+  $("tabs").innerHTML=TABS.map(function(t){ return chipBtn(t[1],tab===t[0],'data-tab="'+t[0]+'"'); }).join("");
+  var h=$("apHandle").value, real=$("apReal").value, hap=$("apHappened").value, ch=$("apChanged").value;
+  var body='<h3 style="margin-top:0">Official route, step by step</h3>';
+  if(tab==="bfar"){
+    body+='<ol><li>Open '+ext("https://blockedforaireply.com","blockedforaireply.com")+', search for your username under "Find my account", open your account and press Appeal on its page.</li><li>Post your appeal on X from the listed account and say why the listing is a mistake. The post must mention @blocked4aireply and the word appeal.</li><li>Paste the link to your post into the form and press Send appeal.</li></ol>'+
+      '<p class="quote">From their site, "Think your account is listed by mistake? Send an appeal. Appeals are reviewed. To show that the appeal is really from you, post it on X from the listed account first."</p>'+
+      '<p class="muted">Their site also notes that an account removed after an appeal that later went back on the list has "No new appeal is possible." Check your account\'s page there.</p>'+
+      copyBox("Draft post to publish from your listed account",draftBfar(h,real,hap,ch));
+  } else if(tab==="clank"){
+    body+='<ol><li>Open '+ext("https://clankwall.vogel.dev/","clankwall.vogel.dev")+' and choose Request removal.</li><li>Enter your listed username and press Submit.</li><li>Or write to the contact address shown on their page, dispute-spam@ryan.ceo.</li></ol>'+
+      '<p class="quote">From their site, "Logged for review, not removed automatically." It also says, "Reply scores &gt;60%. Flags are not proof of AI use."</p>'+
+      '<p class="muted">The removal form takes only a username, so the draft below is for the email route.</p>'+
+      copyBox("Draft email (first line is the subject, then the body)",draftClank(h,real,hap,ch));
+  } else if(tab==="ks"){
+    body+='<ol><li>Open '+ext("https://killslop.app/appeal","killslop.app/appeal")+', enter your X username and press Check.</li><li>Under "Appeal to KillSlop", add the optional note and press Send appeal. The email field is optional.</li><li>Under "Appeal to levelsio", press Open my entry, then press Appeal on your entry there. That is the Blocked for AI Reply route.</li></ol>'+
+      '<p class="quote">From their site, "A person reads every appeal." and, for the second step, "Only he can take you off his list. Press Appeal on your entry."</p>'+
+      copyBox("Draft note for the optional note field",draftKs(h,real,hap,ch));
+  } else {
+    body+='<ol><li>Open '+ext("https://aireplycheck.com/appeal","aireplycheck.com/appeal")+'.</li><li>Post the text it gives you from the listed account.</li><li>Enter your X handle and the link to that post, add anything they should know, and press Send the appeal.</li></ol>'+
+      '<p class="quote">From their site, "Not AI? Prove it." and "We read every appeal. If we were wrong, the listing comes down."</p>'+
+      copyBox("Post to publish from your listed account (their format)",draftArcPost(h))+
+      copyBox("Optional text for the anything-we-should-know field",draftArcNote(real,hap,ch));
+  }
+  $("appeal").innerHTML=body;
+}
+["apHandle","apReal","apHappened","apChanged"].forEach(function(id){ $(id).addEventListener("input",function(){ if(id==="apHandle") appealTouched=true; renderAppeal(); }); });
+
+function renderAbout(){
+  var h="";
+  if(bl.count>0) h+=kv("Blocked for AI Reply",formatCount(bl.count)+" listed, "+formatCount(br.count)+" removed. Data as of "+asOfLabel(bl.asOf)+".");
+  if(ck.count>0) h+=kv("Clankwall",formatCount(ck.count)+" flagged accounts. Data as of "+asOfLabel(ck.asOf)+".");
+  if(ks.count>0) h+=kv("KillSlop",formatCount(ks.count)+" accounts on its own reviewed list. Data as of "+asOfLabel(ks.asOf)+".");
+  if(chg.asOf) h+=kv("Recent changes","Change log as of "+asOfLabel(chg.asOf)+". Blocked for AI Reply changes use that list's own dates. Clankwall and KillSlop changes are found by comparing daily copies, so they show the day each change was first seen.");
+  h+=kv("AI Reply Check","Not included. Its list and appeal form are on its own site.");
+  h+='<p class="note" style="margin-top:12px">This page checks a saved copy of each list, refreshed about once a day, not a live lookup. KillSlop\'s list data is published under '+ext("https://creativecommons.org/licenses/by-sa/4.0/","CC BY-SA 4.0")+', attributed to KillSlop (killslop.app). Clankwall states no licence, so only its public feed is used, for lookup. The lists change over time, so each list\'s own site has the current version. Each list says its flags are not proof.</p>';
+  $("about").innerHTML=h;
+}
+
+// ---- Forms ----
+$("checkForm").addEventListener("submit",function(e){ e.preventDefault(); submitted=$("acct").value; if(!submitted.trim()){ submitted=""; } renderResults(); if(submitted){ try{ $("results").scrollIntoView({behavior:"smooth",block:"start"}); }catch(x){} } });
+$("watchForm").addEventListener("submit",function(e){ e.preventDefault(); addWatch(); });
+
+// ---- Start ----
+(function initWatch(){
+  var stored=readStore(), fromUrl=[], q=null;
+  try{ var sp=new URLSearchParams(location.search); q=sp.get("q"); var w=sp.get("w"); if(w) fromUrl=decodeWatch(w); }catch(e){ fromUrl=[]; }
+  if(q){ $("acct").value=q; submitted=q; }
+  if(stored===null){ storage="off"; watch=fromUrl; $("storageNote").textContent="This browser does not let the page save anything, so your watched accounts can't be remembered between visits. Use the bookmark link below instead. It carries your list, and the status as of now, inside the link itself."; }
+  else{ storage="ok"; var merged=stored.slice(); fromUrl.forEach(function(u){ if(!merged.some(function(m){ return sameWatch(m,u); })) merged.push(u); }); watch=merged; if(merged.length!==stored.length) writeStore(merged); }
+  renderWatch();
+  renderAppeal("bfar");
+})();
+
+fetch("./data.txt",{cache:"no-cache"}).then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.text(); }).then(function(txt){
+  var sec=parseSections([txt]);
+  bl=parseList([sec.L||""]); br=parseList([sec.R||""]); ck=parseList([sec.C||""]); ks=parseList([sec.K||""]); chg=parseChanges([sec.G||""]);
+  ready=bl.count>0||ck.count>0||ks.count>0;
+  if(!ready) throw new Error("empty data");
+  $("checkBtn").disabled=false;
+  $("dataStatus").textContent="List data loaded. Snapshot from "+asOfLabel(chg.asOf||bl.asOf)+".";
+  renderResults(); renderWatch(); renderChangesShell(); renderAbout();
+}).catch(function(err){
+  loadFailed=true;
+  $("dataStatus").textContent="The list data could not be loaded. Reload the page to try again.";
+  $("changes").innerHTML='<p class="muted">The change log could not be loaded.</p>';
+  $("about").innerHTML='<p class="muted">The list data could not be loaded.</p>';
+  renderResults();
+});
+})();
+</script>
+</body>
+</html>
