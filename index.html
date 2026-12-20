@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Russell's Free AI Tools | @UltrAimerica</title>
+<meta name="description" content="Free tools and free Grok Bot templates from Russell A Kaplan Jr (@UltrAimerica). Navy vet building a team of AI bots in public.">
+<meta property="og:title" content="Russell's Free AI Tools | @UltrAimerica">
+<meta property="og:description" content="Free tools and free Grok Bot templates from Russell A Kaplan Jr (@UltrAimerica). Everything here is free to use.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0B1F3A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B1F3A'/%3E%3Crect x='7' y='19' width='5' height='7' fill='%23F7F5F0'/%3E%3Crect x='14' y='13' width='5' height='13' fill='%23F7F5F0'/%3E%3Crect x='21' y='6' width='5' height='20' fill='%23D7263D'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#F7F5F0; --paper:#FFFFFF; --navy:#0B1F3A; --navy2:#16345C;
+    --ink:#14213A; --muted:#55617A; --line:#E3DFD6; --red:#C8102E; --red-ink:#A50D26;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:16px;line-height:1.5}
+  a{color:inherit}
+  .wrap{max-width:960px;margin:0 auto;padding:0 18px}
+  header.hero{background:var(--navy);color:#fff;padding:40px 0 36px;border-bottom:4px solid var(--red)}
+  .eyebrow{display:inline-block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#F3B9C2;font-weight:600;margin:0 0 10px}
+  h1{font-size:30px;line-height:1.15;margin:0 0 10px;font-weight:800;letter-spacing:-.01em}
+  h1 span{color:#B9C4D6;font-weight:600}
+  .sub{margin:0 0 20px;font-size:17px;color:#E4E8EF;max-width:560px}
+  .hero-links{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:2px solid transparent}
+  .btn-red{background:var(--red);color:#fff}
+  .btn-red:hover{background:#A50D26}
+  .btn-ghost{border-color:rgba(255,255,255,.55);color:#fff}
+  .btn-ghost:hover{border-color:#fff}
+  main{padding:28px 0 48px}
+  h2{font-size:20px;margin:0 0 14px;color:var(--navy);font-weight:800}
+  section{margin-bottom:36px}
+  .featured{display:block;background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--red);border-radius:var(--radius);padding:20px;text-decoration:none}
+  .featured:hover{border-color:#CFC9BC;border-left-color:var(--red)}
+  .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--red-ink);margin-bottom:6px}
+  .featured h3{margin:0 0 8px;font-size:21px;color:var(--navy)}
+  .featured p{margin:0 0 14px;color:var(--muted)}
+  .open{font-weight:700;color:var(--red-ink)}
+  .controls{display:flex;flex-direction:column;gap:12px;margin-bottom:16px}
+  .search{width:100%;min-height:46px;padding:10px 14px;border-radius:12px;border:1px solid #CFC9BC;background:var(--paper);font-size:16px;color:var(--ink)}
+  .search:focus{outline:3px solid rgba(200,16,46,.25);border-color:var(--red)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{flex:0 0 auto;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid #CFC9BC;background:var(--paper);color:var(--navy);font-weight:600;font-size:14px;cursor:pointer}
+  .chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+  .grid{display:grid;grid-template-columns:1fr;gap:12px}
+  .card{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px;text-decoration:none}
+  .card:hover{border-color:var(--navy2)}
+  .card .cat{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+  .card h3{margin:0 0 6px;font-size:18px;color:var(--navy)}
+  .card p{margin:0 0 12px;color:var(--muted);font-size:15px;flex:1}
+  .card .meta{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .free{font-size:12px;font-weight:700;color:var(--navy);background:#EEF1F6;border-radius:999px;padding:3px 10px}
+  .empty{color:var(--muted);padding:18px 0}
+  footer{border-top:1px solid var(--line);padding:22px 0 32px;color:var(--muted);font-size:14px}
+  footer a{color:var(--navy);font-weight:600}
+  :focus-visible{outline:3px solid rgba(200,16,46,.45);outline-offset:2px}
+  @media (min-width:640px){
+    h1{font-size:40px}
+    .grid{grid-template-columns:1fr 1fr}
+    .controls{flex-direction:row;align-items:center}
+    .search{max-width:320px}
+    .chips{flex-wrap:wrap}
+  }
+  @media (min-width:900px){ .grid{grid-template-columns:1fr 1fr 1fr} }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Free tools</p>
+    <h1>Russell A Kaplan Jr <span>(@UltrAimerica)</span></h1>
+    <p class="sub">Navy vet building a team of AI bots in public. Everything here is free to use.</p>
+    <div class="hero-links">
+      <a class="btn btn-red" href="https://x.com/UltrAimerica" rel="noopener">Follow on X</a>
+      <a class="btn btn-ghost" href="https://x.com/UltrAimerica/status/2133673430000283852" rel="noopener">My 10-week X growth article</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section aria-labelledby="tool-h">
+    <h2 id="tool-h">Free web tool</h2>
+    <a class="featured" href="https://have-you-been-wrongfully-hit-by-these-ds7k.pages.grok.bot/" rel="noopener">
+      <span class="tag">Featured</span>
+      <h3>X AI-Reply Blocklist Checker</h3>
+      <p>Check your X handle or account ID across Blocked for AI Reply, Clankwall, and KillSlop at once, with direct appeal links and copyable appeal text.</p>
+      <span class="open">Open the checker &rarr;</span>
+    </a>
+  </section>
+
+  <section aria-labelledby="bots-h">
+    <h2 id="bots-h">Free Grok Bot templates</h2>
+    <div class="controls">
+      <input id="q" class="search" type="search" placeholder="Search templates" aria-label="Search templates" autocomplete="off">
+      <div class="chips" role="group" aria-label="Filter by category">
+        <button class="chip" type="button" data-cat="all" aria-pressed="true">All</button>
+        <button class="chip" type="button" data-cat="x" aria-pressed="false">X Growth</button>
+        <button class="chip" type="button" data-cat="money" aria-pressed="false">Money &amp; Admin</button>
+        <button class="chip" type="button" data-cat="work" aria-pressed="false">Work &amp; Travel</button>
+      </div>
+    </div>
+    <div id="grid" class="grid"></div>
+    <p id="empty" class="empty" hidden>No templates match that search.</p>
+    <noscript>
+      <ul>
+        <li><a href="https://x.ai/bot/MhTgY7egX6walfSYmayeL">Reply Scout</a></li>
+        <li><a href="https://x.ai/bot/eDbCMEgrJExT4scIBdnoF">Clip Picker</a></li>
+        <li><a href="https://x.ai/bot/zdMZBiUNU4tQKlaD36MAQ">AI News Post Writer</a></li>
+        <li><a href="https://x.ai/bot/5WC2BdANB8J9gCzVSB0Fu">Money Snapshot</a></li>
+        <li><a href="https://x.ai/bot/uTnYzoUam6rA7lgB7HUln">Lease Reader</a></li>
+        <li><a href="https://x.ai/bot/60QOGMbR5kcZWvU6DgxPS">Return Tracker</a></li>
+        <li><a href="https://x.ai/bot/X1rgjaELQFSwjXFBjqSD8">Price Drop Watcher</a></li>
+        <li><a href="https://x.ai/bot/tDVI0oq8KrrwTaO-iGuvG">Job Hunt Desk</a></li>
+        <li><a href="https://x.ai/bot/I-eiJX2mqk3crhjtwZ_no">Trip Planner</a></li>
+      </ul>
+    </noscript>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Made by Russell A Kaplan Jr. Follow along on <a href="https://x.com/UltrAimerica" rel="noopener">X @UltrAimerica</a>.</div>
+</footer>
+
+<script>
+(function(){
+  var BOTS = [
+    {name:"Reply Scout", cat:"x", label:"X Growth", url:"https://x.ai/bot/MhTgY7egX6walfSYmayeL",
+     desc:"Watches X accounts you pick and sends a short, specific reply idea while the post is still early. Never posts for you."},
+    {name:"Clip Picker", cat:"x", label:"X Growth", url:"https://x.ai/bot/eDbCMEgrJExT4scIBdnoF",
+     desc:"Finds moments in the first minute of fresh long videos on X, with start and end times, the spoken words, and a caption draft. Never posts or clips for you."},
+    {name:"AI News Post Writer", cat:"x", label:"X Growth", url:"https://x.ai/bot/zdMZBiUNU4tQKlaD36MAQ",
+     desc:"Drafts short X posts about fresh AI news, each with an official source and one odd true detail. You post them yourself."},
+    {name:"Money Snapshot", cat:"money", label:"Money & Admin", url:"https://x.ai/bot/5WC2BdANB8J9gCzVSB0Fu",
+     desc:"A short weekly note of what got charged, subscriptions renewing soon, and anything new or higher than usual. Read-only, never moves money."},
+    {name:"Lease Reader", cat:"money", label:"Money & Admin", url:"https://x.ai/bot/uTnYzoUam6rA7lgB7HUln",
+     desc:"Reads a lease or contract you paste or upload and explains what you pay, fees, renewal, canceling, and anything unusual in plain words."},
+    {name:"Return Tracker", cat:"money", label:"Money & Admin", url:"https://x.ai/bot/60QOGMbR5kcZWvU6DgxPS",
+     desc:"Keeps return and warranty deadlines from your order receipts and reminds you a few days before a return window closes."},
+    {name:"Price Drop Watcher", cat:"money", label:"Money & Admin", url:"https://x.ai/bot/X1rgjaELQFSwjXFBjqSD8",
+     desc:"Watches a short list of product pages and messages you only when the price really drops or an item comes back in stock. Never buys anything."},
+    {name:"Job Hunt Desk", cat:"work", label:"Work & Travel", url:"https://x.ai/bot/tDVI0oq8KrrwTaO-iGuvG",
+     desc:"Tracks jobs you've applied to, flags follow-ups when they're due, and drafts follow-up notes, thank-yous, and interview prep. Never applies or sends for you."},
+    {name:"Trip Planner", cat:"work", label:"Work & Travel", url:"https://x.ai/bot/I-eiJX2mqk3crhjtwZ_no",
+     desc:"Turns a destination and dates into a day-by-day plan, a weather-aware packing list, and a documents checklist. You book everything yourself."}
+  ];
+  var grid = document.getElementById("grid");
+  var empty = document.getElementById("empty");
+  var q = document.getElementById("q");
+  var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
+  var cat = "all";
+
+  function esc(s){ return s.replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+
+  function render(){
+    var term = q.value.trim().toLowerCase();
+    var list = BOTS.filter(function(b){
+      var okCat = cat === "all" || b.cat === cat;
+      var okTerm = !term || (b.name + " " + b.desc + " " + b.label).toLowerCase().indexOf(term) !== -1;
+      return okCat && okTerm;
+    });
+    grid.innerHTML = list.map(function(b){
+      return '<a class="card" href="' + b.url + '" rel="noopener">' +
+        '<span class="cat">' + esc(b.label) + '</span>' +
+        '<h3>' + esc(b.name) + '</h3>' +
+        '<p>' + esc(b.desc) + '</p>' +
+        '<span class="meta"><span class="free">Free template</span><span class="open">Open &rarr;</span></span>' +
+        '</a>';
+    }).join("");
+    empty.hidden = list.length !== 0;
+  }
+
+  chips.forEach(function(c){
+    c.addEventListener("click", function(){
+      cat = c.getAttribute("data-cat");
+      chips.forEach(function(o){ o.setAttribute("aria-pressed", o === c ? "true" : "false"); });
+      render();
+    });
+  });
+  q.addEventListener("input", render);
+  render();
+})();
+</script>
+</body>
+</html>
