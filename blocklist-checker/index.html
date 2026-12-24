@@ -90,6 +90,49 @@
   :focus-visible{outline:3px solid rgba(200,16,46,.45);outline-offset:2px}
   [hidden]{display:none!important}
   @media (min-width:640px){ h1{font-size:36px} }
+
+  /* ---- v2 additions ---- */
+  .snap{background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--navy);border-radius:var(--radius);padding:14px 16px;margin:14px 0 0}
+  .snap .st{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 2px}
+  .snap .sd{font-size:18px;font-weight:800;color:var(--navy);margin:0 0 8px}
+  .snap-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .snap-cell{background:var(--bg);border-radius:12px;padding:8px 10px;min-width:0}
+  .snap-cell .n{display:block;font-size:20px;font-weight:800;color:var(--navy);line-height:1.2}
+  .snap-cell .l{display:block;font-size:13px;color:var(--muted);line-height:1.3}
+  details.fp{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);margin:0 0 10px}
+  details.fp>summary{cursor:pointer;list-style:none;padding:14px 16px;font-weight:700;color:var(--navy);min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  details.fp>summary::-webkit-details-marker{display:none}
+  details.fp>summary::after{content:"+";font-size:22px;line-height:1;color:var(--red);flex:0 0 auto}
+  details.fp[open]>summary::after{content:"\2212"}
+  details.fp .fpb{padding:0 16px 14px}
+  details.fp h3{margin-top:4px}
+  .jump{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+  .jump a{display:inline-flex;align-items:center;min-height:38px;padding:6px 12px;border-radius:999px;border:1px solid #CFC9BC;background:var(--paper);color:var(--navy);font-weight:600;font-size:14px;text-decoration:none}
+  .score{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:14px 0 8px}
+  .score .sn{font-size:30px;font-weight:800;color:var(--navy);line-height:1}
+  .score .sl{font-size:17px;font-weight:700;color:var(--navy)}
+  .meter{height:10px;border-radius:999px;background:#E9E5DC;overflow:hidden;margin:0 0 10px}
+  .meter span{display:block;height:100%;background:var(--navy2)}
+  .meter.mid span{background:#C77A00}
+  .meter.hi span{background:var(--red)}
+  .chk{list-style:none;padding:0;margin:0 0 10px}
+  .chk li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);margin:0}
+  .chk .ic{flex:0 0 26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;background:#E9E5DC;color:var(--navy)}
+  .chk li.flag .ic{background:var(--red);color:#fff}
+  .chk li.look .ic{background:#F3D9A4;color:#5A3A00}
+  .chk .ct{font-weight:700;color:var(--navy)}
+  .chk .cd{display:block;font-size:14px;color:var(--muted);margin-top:2px}
+  .rep{background:var(--bg);border-radius:12px;padding:10px 12px;margin:0 0 8px;font-size:15px}
+  .rep .rh{font-size:13px;font-weight:700;color:var(--muted);margin:0 0 2px}
+  .rep mark{background:#FADADF;color:var(--ink);border-radius:3px;padding:0 2px}
+  .day{border-bottom:1px solid var(--line);padding:8px 0}
+  .day .dd{font-weight:700;color:var(--navy);display:flex;align-items:center;gap:8px;margin:0 0 2px}
+  .day .dl{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:1px 0}
+  .day .dl .k2{color:var(--muted)}
+  .day .dl .v2{font-weight:600;text-align:right}
+  .bar{display:inline-block;height:8px;background:var(--navy2);border-radius:4px}
+  .tscroll{max-height:420px;overflow-y:auto;margin-top:8px}
+  @media (min-width:640px){ .snap-grid{grid-template-columns:repeat(4,minmax(0,1fr))} }
 </style>
 </head>
 <body>
@@ -116,7 +159,85 @@
     <noscript><p class="note">This checker needs JavaScript turned on in your browser.</p></noscript>
   </div>
 
+  <div id="snapBar" class="snap" aria-live="polite">
+    <p class="st">Latest snapshot</p>
+    <p class="sd" id="snapDate">Loading the list data&hellip;</p>
+    <div class="snap-grid" id="snapGrid"></div>
+    <p class="note" id="snapNote">Saved copy of each list, refreshed about once a day. <a href="#history">Snapshot history</a></p>
+  </div>
+  <nav class="jump" aria-label="New in v2">
+    <a href="#falsepos">False positives</a>
+    <a href="#pattern">Reply pattern check</a>
+    <a href="#templates">Appeal templates</a>
+    <a href="#history">Snapshot history</a>
+  </nav>
+
   <div id="results" aria-live="polite"></div>
+
+  <h2 id="falsepos">Could this be a false positive?</h2>
+  <p class="muted">These fan-made lists judge the wording of replies. A real person who writes by hand can still get listed, and a listing is not proof of anything. Open a topic below to see why it happens and how to check what triggered it.</p>
+  <details class="fp">
+    <summary>Why real people get flagged</summary>
+    <div class="fpb">
+      <ul>
+        <li><strong>Style is not identity.</strong> Clear grammar, tidy structure, or a polished tone can look like AI writing even when a person typed every word.</li>
+        <li><strong>AI pictures are not AI replies.</strong> Using AI for avatars, banners, graphs or art says nothing about who writes your replies, but people sometimes report accounts over the pictures.</li>
+        <li><strong>Short or similar replies.</strong> Quick replies like "Nice one" or "Love this" repeat across many people, human or not, so they can look templated.</li>
+        <li><strong>Small samples.</strong> A flag can rest on one or a few sampled replies. One odd reply does not describe a whole account.</li>
+        <li><strong>No interaction.</strong> Blocked for AI Reply has a status called "Likely, new account blocked without any interaction", so a new account can be listed before anyone has seen it reply.</li>
+        <li><strong>Old handles.</strong> Lists can keep the handle an account had when it was added, so a renamed account may show up under its old name.</li>
+      </ul>
+    </div>
+  </details>
+  <details class="fp">
+    <summary>Blocked for AI Reply, what each status means</summary>
+    <div class="fpb">
+      <ul>
+        <li><strong>Confirmed, AI-style replies.</strong> The list decided the replies read like AI. It is still that list's judgment call.</li>
+        <li><strong>Confirmed, spam replies.</strong> Listed for spammy replies, which is about behavior more than AI.</li>
+        <li><strong>Likely, new account blocked without any interaction.</strong> Listed without a reply being seen. Worth pointing that out in an appeal.</li>
+        <li><strong>Unreviewed, older block, not reviewed.</strong> An older entry that has not been looked at again.</li>
+        <li><strong>Flagged, AI-style writing found by an outside check.</strong> Came from another tool's check, not a review by this list.</li>
+      </ul>
+      <p class="muted">Search your account on <a href="https://blockedforaireply.com" target="_blank" rel="noopener noreferrer">blockedforaireply.com</a> and open its page to see the status, the date and any replies it saved as evidence. Their site notes that an account removed after an appeal that later went back on the list has "No new appeal is possible."</p>
+    </div>
+  </details>
+  <details class="fp">
+    <summary>Clankwall, how to read the flags</summary>
+    <div class="fpb">
+      <ul>
+        <li><strong>Flagged replies</strong> shows how many sampled replies were marked spam, how many were marked AI, and how many were sampled in total.</li>
+        <li><strong>Spam flags only</strong> means no reply was marked AI. That is a spam call, not an AI call.</li>
+        <li><strong>1 sampled</strong> means the flag rests on a single reply, which is thin evidence.</li>
+        <li><strong>Peak score</strong> is the highest score one reply got. Clankwall says reply scores over 60% get flagged and that flags are not proof of AI use.</li>
+      </ul>
+      <p class="muted">Search your handle on <a href="https://clankwall.vogel.dev/" target="_blank" rel="noopener noreferrer">clankwall.vogel.dev</a> to see the same numbers there.</p>
+    </div>
+  </details>
+  <details class="fp">
+    <summary>How to check what triggered it</summary>
+    <div class="fpb">
+      <ol>
+        <li>Search your numeric account ID above, then your current handle, then any older handle. An ID match is the reliable one.</li>
+        <li>Note which list you are on and the status or flag counts it shows.</li>
+        <li>Open that list's own page for your account and look for the replies it saved as evidence.</li>
+        <li>Paste 3 to 5 of your recent replies into the <a href="#pattern">reply pattern check</a> below to see which habits might read as AI.</li>
+        <li>Write down what you find, like "listed under my old handle" or "I use AI only for art", and use it in one of the <a href="#templates">appeal templates</a>.</li>
+      </ol>
+    </div>
+  </details>
+
+  <h2 id="pattern">Reply pattern check</h2>
+  <div class="panel">
+    <p class="muted" style="margin-top:0">Paste 3 to 5 of your recent X replies and see which habits can read as AI-written. It runs only in your browser. Nothing is uploaded or saved, and it is a set of hints, not an AI detector.</p>
+    <form id="patForm" novalidate>
+      <label for="patIn">Your recent replies, one per line or with a blank line between them</label>
+      <textarea id="patIn" rows="7" placeholder="Paste 3 to 5 replies here"></textarea>
+      <div class="btns" style="margin-top:10px"><button class="btn" type="submit">Check patterns</button><button class="btn-sm" type="button" id="patClear">Clear</button></div>
+    </form>
+    <p id="patMsg" class="err" role="status" hidden></p>
+    <div id="patOut" aria-live="polite"></div>
+  </div>
 
   <h2>Watch for changes</h2>
   <p class="muted">Save handles or account IDs. Each time you open this page, they are checked first, and anything that changed since you last looked is highlighted at the top. That covers newly added, removed, or new Clankwall flags.</p>
@@ -145,6 +266,16 @@
   <div class="field"><label for="apChanged">What you've changed (optional)</label><input id="apChanged" type="text" placeholder="For example, I now write every reply by hand." autocomplete="off"></div>
   <div class="chips" id="tabs" role="group" aria-label="Pick a list"></div>
   <div id="appeal" class="panel"></div>
+
+
+  <h2 id="templates">Ready-to-copy appeal templates</h2>
+  <p class="muted">Short, plain appeal drafts. Swap in your handle and details, then send them yourself through each list's own route. Nothing is sent from this page. The drafts in <a href="#appeal">Appeal help</a> above still work the same way.</p>
+  <div class="field" style="max-width:360px"><label for="tplHandle">Your X handle (optional)</label><input id="tplHandle" type="text" placeholder="yourhandle" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+  <div id="tplList"></div>
+
+
+  <h2 id="history">Snapshot history</h2>
+  <div id="histBox"><p class="muted">Loading&hellip;</p></div>
 
   <h2>About the data</h2>
   <div id="about"><p class="muted">Loading&hellip;</p></div>
@@ -568,6 +699,149 @@ function renderAbout(){
 $("checkForm").addEventListener("submit",function(e){ e.preventDefault(); submitted=$("acct").value; if(!submitted.trim()){ submitted=""; } renderResults(); if(submitted){ try{ $("results").scrollIntoView({behavior:"smooth",block:"start"}); }catch(x){} } });
 $("watchForm").addEventListener("submit",function(e){ e.preventDefault(); addWatch(); });
 
+
+// ---- v2, snapshot bar and history ----
+function snapCell(n,l){ return '<div class="snap-cell"><span class="n">'+esc(formatCount(n))+'</span><span class="l">'+esc(l)+'</span></div>'; }
+function renderSnap(){
+  var d=$("snapDate"), g=$("snapGrid"); if(!d) return;
+  if(!ready){ if(loadFailed){ d.textContent="The list data could not be loaded."; $("snapNote").textContent="Reload the page to try again."; } return; }
+  d.textContent="Snapshot from "+asOfLabel(chg.asOf||bl.asOf);
+  g.innerHTML=snapCell(bl.count,"Blocked for AI Reply, listed")+snapCell(br.count,"Blocked for AI Reply, removed")+snapCell(ck.count,"Clankwall, flagged")+snapCell(ks.count,"KillSlop, own list");
+}
+function dayKey(days){ var dt=new Date(Date.UTC(2020,0,1+days)); return dt.toISOString().slice(0,10); }
+function renderHistory(){
+  var box=$("histBox"); if(!box) return;
+  if(!ready){ box.innerHTML='<p class="muted">'+(loadFailed?"The list data could not be loaded.":"Loading&hellip;")+'</p>'; return; }
+  var h='<div class="panel"><p class="st" style="font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 2px">Latest snapshot</p>'+
+    kv("Snapshot time",asOfLabel(chg.asOf||bl.asOf))+
+    (bl.count?kv("Blocked for AI Reply",formatCount(bl.count)+" listed, "+formatCount(br.count)+" removed. Data as of "+asOfLabel(bl.asOf)+"."):"")+
+    (ck.count?kv("Clankwall",formatCount(ck.count)+" flagged accounts. Data as of "+asOfLabel(ck.asOf)+"."):"")+
+    (ks.count?kv("KillSlop",formatCount(ks.count)+" on its own reviewed list. Data as of "+asOfLabel(ks.asOf)+"."):"")+'</div>';
+  if(chg.asOf&&chg.events.length){
+    var byDay={};
+    chg.events.forEach(function(e){ var k=e.day; if(!byDay[k]) byDay[k]={bA:0,bR:0,cA:0,cR:0,cF:0,kA:0,kR:0}; var key=e.list+e.type; if(byDay[k][key]!==undefined) byDay[k][key]++; });
+    var days=Object.keys(byDay).map(Number).sort(function(a,b){ return b-a; });
+    var max=1; days.forEach(function(k){ var r=byDay[k]; max=Math.max(max,r.bA+r.cA+r.kA); });
+    h+='<h3>Changes by day, from this snapshot\'s change log</h3>'+
+      '<p class="muted">How many accounts were added to or removed from each list on each day in the change log, newest first. Blocked for AI Reply uses its own dates. Clankwall and KillSlop changes are dated the day this checker first saw them.</p>'+
+      '<div class="tscroll">'+
+      days.map(function(k){ var r=byDay[k]; var adds=r.bA+r.cA+r.kA; var w=Math.round(60*adds/max);
+        function line(name,ad,rm,f){ var t="+"+ad+" / \u2212"+rm+(f?", "+f+" new flags":""); return '<div class="dl"><span class="k2">'+esc(name)+'</span><span class="v2">'+esc(t)+'</span></div>'; }
+        return '<div class="day"><p class="dd">'+esc(dayNumLabel(k))+'<span class="bar" style="width:'+w+'px" aria-hidden="true"></span></p>'+line("Blocked for AI Reply",r.bA,r.bR,0)+line("Clankwall",r.cA,r.cR,r.cF)+line("KillSlop",r.kA,r.kR,0)+'</div>';
+      }).join("")+'</div>'+
+      '<p class="note">Each line shows added / removed. The bar shows total adds that day.</p>';
+  }
+  h+='<p class="note">This site keeps only the latest snapshot file. Older daily totals are not published here, so no earlier snapshot sizes are shown.</p>';
+  box.innerHTML=h;
+}
+
+// ---- v2, reply pattern check (runs locally) ----
+var PAT_PRAISE=["great point","great post","well said","love this","love it","so true","this is huge","couldn't agree more","couldn’t agree more","spot on","absolutely","totally agree","great insights","great insight","thanks for sharing","thank you for sharing","insightful","well put","nailed it","100%","amazing post","great share","this is gold","couldn't have said it better"];
+var PAT_POLISHED=["delve","delving","tapestry","moreover","furthermore","in conclusion","it's worth noting","it is worth noting","it’s worth noting","it's important to note","it is important to note","nuanced","multifaceted","in today's","game-changer","game changer","landscape","testament to","underscores","pivotal","seamless","seamlessly","leverage","leveraging","foster","fostering","embark","notably","ultimately","essentially","certainly","indeed","in essence","a reminder that","at the end of the day","key takeaway","takeaway","resonate","resonates"];
+var PAT_RESTATE=["you're saying","you are saying","you’re saying","what you're saying","you point out","you're pointing out","you’re pointing out","as you said","as you mentioned","like you said","you explained","your point about","you highlighted","you highlight","this shows that","this highlights","what you described","you nailed","your post","you broke down","the way you"];
+function patSplit(text){
+  var t=text.replace(/\r/g,"").trim(); if(!t) return [];
+  var blocks=t.split(/\n\s*\n+/).map(function(s){ return s.trim(); }).filter(Boolean);
+  if(blocks.length>=2) return blocks;
+  var lines=t.split("\n").map(function(s){ return s.trim(); }).filter(Boolean);
+  return lines;
+}
+function patWords(s){ return s.toLowerCase().replace(/[^a-z0-9'’ ]+/g," ").split(/\s+/).filter(Boolean); }
+function patFind(lower,list){ var hits=[]; list.forEach(function(p){ if(lower.indexOf(p)>=0&&hits.indexOf(p)<0) hits.push(p); }); return hits; }
+function patOpener(s){ var w=patWords(s.replace(/^(@\w+\s*)+/,"")); return w.slice(0,2).join(" "); }
+function patStd(a){ if(a.length<2) return 0; var m=a.reduce(function(x,y){return x+y;},0)/a.length; var v=a.reduce(function(x,y){return x+(y-m)*(y-m);},0)/a.length; return m?Math.sqrt(v)/m:0; }
+function patEscape(s){ return s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"); }
+function patHighlight(reply,phrases){
+  var out=esc(reply);
+  phrases.forEach(function(p){ try{ var re=new RegExp(patEscape(esc(p)),"gi"); out=out.replace(re,function(m){ return "<mark>"+m+"</mark>"; }); }catch(e){} });
+  return out.replace(/\n/g,"<br>");
+}
+function analyzeReplies(text){
+  var reps=patSplit(text), n=reps.length;
+  var per=reps.map(function(r){ var lo=r.toLowerCase(); return {text:r, lower:lo, praise:patFind(lo,PAT_PRAISE), polished:patFind(lo,PAT_POLISHED), restate:patFind(lo,PAT_RESTATE),
+    emdash:(r.match(/\u2014|\s\u2013\s/g)||[]).length, colons:(r.replace(/https?:\/\/\S+/gi,"").match(/:/g)||[]).length, len:r.length, opener:patOpener(r), sents:(r.match(/[.!?]+(\s|$)/g)||[]).length}; });
+  var checks=[];
+  function add(id,title,level,detail,fix){ checks.push({id:id,title:title,level:level,detail:detail,fix:fix}); }
+  var pol=per.filter(function(p){ return p.polished.length; });
+  add("polished","Overly polished phrasing", pol.length>=2?"flag":pol.length===1?"look":"ok",
+    pol.length?pol.length+" of "+n+" replies use formal AI-style wording ("+Array.from(new Set([].concat.apply([],pol.map(function(p){return p.polished;})))).slice(0,6).join(", ")+").":"No formal AI-style wording found.",
+    "Say it the way you'd say it out loud to a friend.");
+  var openCount={}; per.forEach(function(p){ if(p.opener) openCount[p.opener]=(openCount[p.opener]||0)+1; });
+  var repOpen=Object.keys(openCount).filter(function(k){ return openCount[k]>=2; });
+  var maxOpen=repOpen.reduce(function(m,k){ return Math.max(m,openCount[k]); },0);
+  add("openers","Repeated openers", maxOpen>=3||(n>=3&&repOpen.length&&maxOpen/n>=0.6)?"flag":maxOpen>=2?"look":"ok",
+    repOpen.length?repOpen.map(function(k){ return '"'+k+'" starts '+openCount[k]+' replies'; }).join(", ")+".":"No two replies start the same way.",
+    "Start each reply differently, or jump straight into your reaction.");
+  var pr=per.filter(function(p){ return p.praise.length; });
+  add("praise","Generic praise", pr.length>=2?"flag":pr.length===1?"look":"ok",
+    pr.length?pr.length+" of "+n+" replies lean on stock praise ("+Array.from(new Set([].concat.apply([],pr.map(function(p){return p.praise;})))).slice(0,6).join(", ")+").":"No stock praise phrases found.",
+    "Add one specific thing you noticed instead of general praise.");
+  var em=per.reduce(function(s,p){ return s+p.emdash; },0), co=per.reduce(function(s,p){ return s+p.colons; },0);
+  var emRep=per.filter(function(p){ return p.emdash; }).length;
+  add("punct","Em dashes and colons", (em>=2||co>=3||emRep>=2)?"flag":(em===1||co>=1)?"look":"ok",
+    (em||co)?em+" em dash"+(em===1?"":"es")+" and "+co+" colon"+(co===1?"":"s")+" across "+n+" replies.":"No em dashes or colons found.",
+    "Swap them for a period, a comma, or a new sentence.");
+  var lens=per.map(function(p){ return p.len; }), cv=patStd(lens);
+  var sentCount={}; per.forEach(function(p){ sentCount[p.sents]=(sentCount[p.sents]||0)+1; });
+  var sameSent=Math.max.apply(null,Object.keys(sentCount).map(function(k){ return sentCount[k]; }));
+  var uniform = n>=3 && (cv<0.15 || sameSent===n && lens.every(function(l){ return l>60; }) && cv<0.3);
+  add("uniform","Same length or structure", uniform?"flag":(n>=3&&cv<0.3)?"look":"ok",
+    n<3?"Needs at least 3 replies to compare.":"Reply lengths vary by about "+Math.round(cv*100)+"% around the average"+(sameSent===n?", and every reply has the same number of sentences.":"."),
+    "Mix short reactions with longer thoughts.");
+  var rs=per.filter(function(p){ return p.restate.length; });
+  add("restate","Explaining the post back to its author", rs.length>=2?"flag":rs.length===1?"look":"ok",
+    rs.length?rs.length+" of "+n+" replies restate or explain what the author posted ("+Array.from(new Set([].concat.apply([],rs.map(function(p){return p.restate;})))).slice(0,6).join(", ")+").":"No replies that explain the post back to its author.",
+    "React with your own take, question, or experience instead of summarizing their post.");
+  var score=checks.reduce(function(s,c){ return s+(c.level==="flag"?2:c.level==="look"?1:0); },0);
+  return {replies:per, checks:checks, score:score, max:12};
+}
+function renderPatterns(){
+  var text=$("patIn").value, msg=$("patMsg"), out=$("patOut");
+  msg.hidden=true; out.innerHTML="";
+  var reps=patSplit(text);
+  if(!reps.length){ msg.textContent="Paste 3 to 5 of your recent replies first."; msg.hidden=false; return; }
+  if(reps.length<2){ msg.textContent="That looks like 1 reply. Paste 3 to 5 replies, one per line or separated by a blank line."; msg.hidden=false; return; }
+  var a=analyzeReplies(text), n=a.replies.length;
+  var band=a.score<=2?["Few AI-reply patterns","low"]:a.score<=5?["Some patterns worth a look","mid"]:["Several AI-reply patterns","hi"];
+  var h="";
+  if(n<3) h+='<p class="note">Only '+n+' replies found. Paste 3 to 5 for a fairer check.</p>';
+  if(n>10) h+='<p class="note">'+n+' replies found. The check works best with 3 to 5.</p>';
+  h+='<div class="score"><span class="sn">'+a.score+'/'+a.max+'</span><span class="sl">'+band[0]+'</span></div>'+
+    '<div class="meter '+band[1]+'"><span style="width:'+Math.round(100*a.score/a.max)+'%"></span></div>'+
+    '<p class="note" style="margin:0 0 8px">Checked '+n+' replies. Lower is fewer patterns. These are hints about writing habits, not proof of AI use or of being human.</p>';
+  h+='<ul class="chk">'+a.checks.map(function(c){
+    var ic=c.level==="flag"?"!":c.level==="look"?"?":"\u2713";
+    return '<li class="'+c.level+'"><span class="ic" aria-hidden="true">'+ic+'</span><span><span class="ct">'+esc(c.title)+'</span> <span class="muted">('+(c.level==="flag"?"pattern found":c.level==="look"?"worth a look":"looks fine")+')</span>'+
+      '<span class="cd">'+esc(c.detail)+(c.level!=="ok"?" "+esc(c.fix):"")+'</span></span></li>';
+  }).join("")+'</ul>';
+  h+='<h3>Your replies</h3>'+a.replies.map(function(p,i){
+    var ph=p.praise.concat(p.polished,p.restate);
+    return '<div class="rep"><p class="rh">Reply '+(i+1)+', '+p.len+' characters</p>'+patHighlight(p.text,ph)+'</div>';
+  }).join("");
+  out.innerHTML=h;
+}
+$("patForm").addEventListener("submit",function(e){ e.preventDefault(); renderPatterns(); });
+$("patClear").addEventListener("click",function(){ $("patIn").value=""; $("patOut").innerHTML=""; $("patMsg").hidden=true; $("patIn").focus(); });
+
+// ---- v2, ready-to-copy appeal templates ----
+var TPL=[
+ ["Blocked for AI Reply, post from your listed account","bfar","@blocked4aireply appeal for @HANDLE\n\nI'm a real person and I write my own replies. I use AI for avatars, graphs and art, not to reply to people.\n\nCould you take another look at my listing? Thanks"],
+ ["Blocked for AI Reply, listed under an old handle","bfar","@blocked4aireply appeal for @HANDLE\n\nThis account is listed under my old handle @OLDHANDLE. I'm a real person and I write my own replies.\n\nCould you review it again? Thanks"],
+ ["Blocked for AI Reply, put back on the list after an earlier appeal","bfar","@blocked4aireply appeal for @HANDLE\n\nI was removed from blockedforaireply.com after an earlier appeal, then got put back on the list later.\n\nI'm a real person and I write my own replies. I use AI for avatars, graphs and art, not to reply to people.\n\nCould you take another look? Thanks"],
+ ["Clankwall, email asking for removal","clank","Subject line for the email, Removal request for @HANDLE\n\nHello,\n\nI'm the person behind @HANDLE, which shows up on Clankwall. I'm a real person and I write my own replies by hand. I only use AI for things like avatars, graphs and art.\n\nCould you please review the listing? Thank you for your time."],
+ ["Clankwall, when the flag rests on very few replies","clank","Subject line for the email, Removal request for @HANDLE\n\nHello,\n\nMy account @HANDLE is on Clankwall, but the flag seems to rest on very few sampled replies. I write my replies myself, and one or two short replies don't show how I usually write.\n\nCould you take another look? Thank you."]
+];
+function renderTemplates(){
+  var raw=$("tplHandle").value.trim().replace(/^@+/,"");
+  var h=/^[A-Za-z0-9_]{1,15}$/.test(raw)?raw:"";
+  $("tplList").innerHTML=TPL.map(function(t){
+    var txt=t[2].replace(/@HANDLE/g,h?"@"+h:"@yourhandle");
+    return copyBox(t[0],txt);
+  }).join("");
+}
+$("tplHandle").addEventListener("input",renderTemplates);
+renderTemplates();
+
 // ---- Start ----
 (function initWatch(){
   var stored=readStore(), fromUrl=[], q=null;
@@ -586,13 +860,13 @@ fetch("./data.txt",{cache:"no-cache"}).then(function(r){ if(!r.ok) throw new Err
   if(!ready) throw new Error("empty data");
   $("checkBtn").disabled=false;
   $("dataStatus").textContent="List data loaded. Snapshot from "+asOfLabel(chg.asOf||bl.asOf)+".";
-  renderResults(); renderWatch(); renderChangesShell(); renderAbout();
+  renderResults(); renderWatch(); renderChangesShell(); renderAbout(); renderSnap(); renderHistory();
 }).catch(function(err){
   loadFailed=true;
   $("dataStatus").textContent="The list data could not be loaded. Reload the page to try again.";
   $("changes").innerHTML='<p class="muted">The change log could not be loaded.</p>';
   $("about").innerHTML='<p class="muted">The list data could not be loaded.</p>';
-  renderResults();
+  renderResults(); renderSnap(); renderHistory();
 });
 })();
 </script>
