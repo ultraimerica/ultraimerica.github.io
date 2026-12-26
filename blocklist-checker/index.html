@@ -3,13 +3,94 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>X AI-Reply Blocklist Checker | @UltrAimerica</title>
-<meta name="description" content="Free checker by Russell A Kaplan Jr (@UltrAimerica). See if an X handle or account ID is on the fan-made AI-reply lists Blocked for AI Reply, Clankwall and KillSlop, with appeal steps and copyable drafts.">
-<meta property="og:title" content="X AI-Reply Blocklist Checker | @UltrAimerica">
-<meta property="og:description" content="Check an X handle or account ID against the fan-made AI-reply block lists, free, no sign-in.">
+<title>Free X AI-Reply Blocklist Checker | @UltrAimerica</title>
+<meta name="description" content="Free X AI-Reply Blocklist Checker from Russell A Kaplan Jr (@UltrAimerica). Check an X handle or account ID against Blocked for AI Reply, Clankwall, and KillSlop, then copy appeal help. No sign-in.">
+<link rel="canonical" href="https://ultraimerica.github.io/blocklist-checker/">
+<meta property="og:title" content="Free X AI-Reply Blocklist Checker | @UltrAimerica">
+<meta property="og:description" content="Check an X handle or account ID against Blocked for AI Reply, Clankwall, and KillSlop. Free, no sign-in, with appeal steps and copyable drafts.">
+<meta property="og:url" content="https://ultraimerica.github.io/blocklist-checker/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="UltrAimerica Free Tools">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free X AI-Reply Blocklist Checker | @UltrAimerica">
+<meta name="twitter:description" content="Check an X handle or account ID against Blocked for AI Reply, Clankwall, and KillSlop. Free, no sign-in, with appeal steps and copyable drafts.">
+<meta name="twitter:creator" content="@UltrAimerica">
 <meta name="theme-color" content="#0B1F3A">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "X AI-Reply Blocklist Checker",
+      "url": "https://ultraimerica.github.io/blocklist-checker/",
+      "description": "Free checker that looks up an X handle or numeric account ID in saved copies of Blocked for AI Reply, Clankwall, and KillSlop, then shows appeal steps and copyable drafts.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "isAccessibleForFree": true,
+      "inLanguage": "en",
+      "creator": {
+        "@type": "Person",
+        "name": "Russell A Kaplan Jr",
+        "alternateName": "@UltrAimerica",
+        "url": "https://x.com/UltrAimerica"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "url": "https://ultraimerica.github.io/blocklist-checker/",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does this checker do?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It looks up an X handle or numeric account ID in a saved copy of Blocked for AI Reply, Clankwall, and KillSlop. It also links to AI Reply Check. The copy is refreshed about once a day. It is not a live lookup of those sites."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the X AI-Reply Blocklist Checker free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. It is free to use, and you do not need to sign in."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this page send my handle anywhere?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. What you type stays in your browser. Watched accounts are saved in this browser only, unless you copy a bookmark link yourself."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can this page remove me from a list?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. This page cannot remove anyone. Only each list's owners can, through their own appeal route. The page can show those steps and a draft you can copy and send yourself."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which lists does it check?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It checks saved copies of Blocked for AI Reply, Clankwall, and KillSlop. AI Reply Check is not included, so the page links to that list's own site."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B1F3A'/%3E%3Crect x='7' y='19' width='5' height='7' fill='%23F7F5F0'/%3E%3Crect x='14' y='13' width='5' height='13' fill='%23F7F5F0'/%3E%3Crect x='21' y='6' width='5' height='20' fill='%23D7263D'/%3E%3C/svg%3E">
 <style>
   :root{
@@ -99,6 +180,9 @@
   .snap-cell{background:var(--bg);border-radius:12px;padding:8px 10px;min-width:0}
   .snap-cell .n{display:block;font-size:20px;font-weight:800;color:var(--navy);line-height:1.2}
   .snap-cell .l{display:block;font-size:13px;color:var(--muted);line-height:1.3}
+  .help{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin:18px 0 0}
+  .help h2{font-size:18px;margin:0 0 8px}
+  .help p{margin:0;color:var(--muted);font-size:15px}
   details.fp{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);margin:0 0 10px}
   details.fp>summary{cursor:pointer;list-style:none;padding:14px 16px;font-weight:700;color:var(--navy);min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:10px}
   details.fp>summary::-webkit-details-marker{display:none}
@@ -165,10 +249,16 @@
     <div class="snap-grid" id="snapGrid"></div>
     <p class="note" id="snapNote">Saved copy of each list, refreshed about once a day. <a href="#history">Snapshot history</a></p>
   </div>
-  <nav class="jump" aria-label="New in v2">
+  <div class="help" id="what-this-checks">
+    <h2>What this checks</h2>
+    <p>Enter an X handle or numeric account ID. This free checker looks it up in a saved copy of Blocked for AI Reply, Clankwall, and KillSlop, then shows appeal steps. It cannot remove a listing. What you type stays in your browser.</p>
+  </div>
+  <nav class="jump" aria-label="Page sections">
+    <a href="#what-this-checks">What this checks</a>
     <a href="#falsepos">False positives</a>
     <a href="#pattern">Reply pattern check</a>
     <a href="#templates">Appeal templates</a>
+    <a href="#faq">FAQ</a>
     <a href="#history">Snapshot history</a>
   </nav>
 
@@ -279,6 +369,38 @@
 
   <h2>About the data</h2>
   <div id="about"><p class="muted">Loading&hellip;</p></div>
+
+  <h2 id="faq">FAQ</h2>
+  <details class="fp">
+    <summary>What does this checker do?</summary>
+    <div class="fpb">
+      <p>It looks up an X handle or numeric account ID in a saved copy of Blocked for AI Reply, Clankwall, and KillSlop. It also links to AI Reply Check. The copy is refreshed about once a day. It is not a live lookup of those sites.</p>
+    </div>
+  </details>
+  <details class="fp">
+    <summary>Is the X AI-Reply Blocklist Checker free?</summary>
+    <div class="fpb">
+      <p>Yes. It is free to use, and you do not need to sign in.</p>
+    </div>
+  </details>
+  <details class="fp">
+    <summary>Does this page send my handle anywhere?</summary>
+    <div class="fpb">
+      <p>No. What you type stays in your browser. Watched accounts are saved in this browser only, unless you copy a bookmark link yourself.</p>
+    </div>
+  </details>
+  <details class="fp">
+    <summary>Can this page remove me from a list?</summary>
+    <div class="fpb">
+      <p>No. This page cannot remove anyone. Only each list's owners can, through their own appeal route. The page can show those steps and a draft you can copy and send yourself.</p>
+    </div>
+  </details>
+  <details class="fp">
+    <summary>Which lists does it check?</summary>
+    <div class="fpb">
+      <p>It checks saved copies of Blocked for AI Reply, Clankwall, and KillSlop. AI Reply Check is not included, so the page links to that list's own site.</p>
+    </div>
+  </details>
 </main>
 
 <footer>
